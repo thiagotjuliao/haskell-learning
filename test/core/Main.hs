@@ -15,6 +15,7 @@ import qualified M04.FunctorsSpec as Functors
 import qualified M04.LawsSpec as Laws
 import qualified M04.TreeSpec as Tree
 import qualified Testing.CheckSpec as Check
+import qualified Testing.FunctionSpec as Function
 import qualified Testing.RandomSpec as Random
 import Testing.Runner
 
@@ -30,6 +31,7 @@ tests =
     ++ Matrix.tests
     ++ Random.tests
     ++ Check.tests
+    ++ Function.tests
     ++ Monoids.tests
     ++ Deriving.tests
     ++ Stats.tests
