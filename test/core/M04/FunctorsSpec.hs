@@ -66,6 +66,3 @@ reader =
   where
     double :: Int -> Int
     double = (* 2)
-
-runReader :: Reader r a -> r -> a
-runReader (Reader g) = g

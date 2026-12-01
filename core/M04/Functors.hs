@@ -5,6 +5,7 @@ module M04.Functors (
   Reader (..),
   toEither,
   toTuple,
+  runReader,
 ) where
 
 import Testing.Check (Arbitrary (..), andThen, mapGen, oneOf)
@@ -23,6 +24,9 @@ toTuple :: Pair a b -> (a, b)
 toTuple (Pair a b) = (a, b)
 
 newtype Reader r a = Reader (r -> a)
+
+runReader :: Reader r a -> r -> a
+runReader (Reader g) = g
 
 instance Functor (Result e) where
   fmap _ (Error e) = Error e
