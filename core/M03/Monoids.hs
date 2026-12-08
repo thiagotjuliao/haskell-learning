@@ -18,7 +18,7 @@ import Testing.Check (
  )
 
 -- Sum
-newtype Sum a = Sum a deriving (Eq, Show)
+newtype Sum a = Sum {getSum :: a} deriving (Eq, Show)
 
 instance (Num a) => Semigroup (Sum a) where
   (<>) (Sum a1) (Sum a2) = Sum (a1 + a2)
@@ -92,7 +92,7 @@ instance (Arbitrary a) => Arbitrary (Last a) where
   arbitrary = mapGen Last arbitrary
 
 -- Any
-newtype Any = Any Bool deriving (Eq, Show)
+newtype Any = Any {getAny :: Bool} deriving (Eq, Show)
 
 instance Semigroup Any where
   (<>) (Any a) (Any b) = Any (a || b)

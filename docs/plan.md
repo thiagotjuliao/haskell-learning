@@ -119,9 +119,9 @@ Notes: [notes/M04.md](notes/M04.md)
 
 Kinds (`* -> *`), why `Either e` and `(,) a` are functors, and the function functor `(->) r`. In `Foldable`, `foldMap` alone derives `length`, `sum`, `elem` and `toList`.
 
-- [ ] Instances for a binary tree and a rose tree
-- [ ] Functor laws tested with the mini-QuickCheck
-- [ ] Mini-project: in-memory file system (rose tree) queried only through `foldMap` and the monoids from module 3
+- [x] Instances for a binary tree and a rose tree
+- [x] Functor laws tested with the mini-QuickCheck
+- [x] Mini-project: in-memory file system (rose tree) queried only through `foldMap` and the monoids from module 3
 
 ### Module 5 — Applicative and Traversable
 
