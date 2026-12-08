@@ -27,3 +27,6 @@ package and miss them. That holds while `core` depends only on `base`.
 - Each plan module gets its own namespace (`M01.*`, `M02.*`, ...), created when
   it is reached.
 - Phases 1 and 2 use `base` only — the point is to build the pieces by hand.
+- `docs/diario.md` is the study log, written in Portuguese — the one exception
+  to English artifacts. When an exercise is finished, add its entry at the top:
+  a table of the pieces and the idea behind each, and where the work got stuck.
