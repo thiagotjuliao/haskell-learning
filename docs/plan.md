@@ -125,6 +125,8 @@ Kinds (`* -> *`), why `Either e` and `(,) a` are functors, and the function func
 
 ### Module 5 — Applicative and Traversable
 
+Notes: [notes/M05.md](notes/M05.md)
+
 `pure`, `<*>`, `liftA2`; instances for Maybe, Either, list and `ZipList`. Applicative means independent effects, Monad dependent effects. Then `traverse`, `sequenceA`, `Identity` and `Const`.
 
 - [ ] Implement `Validation` and explain why it is an Applicative but cannot be a Monad

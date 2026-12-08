@@ -14,6 +14,11 @@ import qualified M04.FileSystemSpec as FileSystem
 import qualified M04.FunctorsSpec as Functors
 import qualified M04.LawsSpec as Laws
 import qualified M04.TreeSpec as Tree
+import qualified M05.ApplicativesSpec as Applicatives
+import qualified M05.LawsSpec as ApplicativeLaws
+import qualified M05.SchemaSpec as Schema
+import qualified M05.TraversalsSpec as Traversals
+import qualified M05.ValidationSpec as Validation
 import qualified Testing.CheckSpec as Check
 import qualified Testing.FunctionSpec as Function
 import qualified Testing.RandomSpec as Random
@@ -39,6 +44,11 @@ tests =
     ++ Tree.tests
     ++ Laws.tests
     ++ FileSystem.tests
+    ++ Applicatives.tests
+    ++ ApplicativeLaws.tests
+    ++ Validation.tests
+    ++ Traversals.tests
+    ++ Schema.tests
 
 -- | Smoke tests for the runner itself.
 sanity :: [TestGroup]
