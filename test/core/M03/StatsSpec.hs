@@ -3,7 +3,7 @@
 -- folded in two parts against the list folded whole.
 module M03.StatsSpec (tests) where
 
-import M03.Monoids (Max (..), Min (..), Sum (..))
+import M03.Monoids (Max (..), Min (..), Sum (Sum))
 import M03.Stats
 import Testing.Check (Arbitrary (..), Gen, andThen, forAll, mapGen, pair, range)
 import Testing.Runner

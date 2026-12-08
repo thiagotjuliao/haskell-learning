@@ -11,7 +11,7 @@ module M03.Stats (
   getSum,
 ) where
 
-import M03.Monoids (Max (..), Min (..), Sum (..))
+import M03.Monoids (Max (..), Min (..), Sum (Sum))
 
 -- Stats count sum min max
 data Stats a = Stats Int (Sum a) (Maybe (Min a)) (Maybe (Max a))
