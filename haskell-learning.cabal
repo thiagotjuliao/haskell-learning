@@ -13,6 +13,9 @@ common warnings
         -Wincomplete-uni-patterns
         -Wincomplete-record-updates
         -Wredundant-constraints
+        -- Not in -Wall: a field that only some constructors have is a partial
+        -- selector, and CONVENTIONS.md asks for total functions.
+        -Wpartial-fields
 
 -- Phases 1 and 2 (modules 0–6): base only.
 library core
