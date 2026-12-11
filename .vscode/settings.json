@@ -119,6 +119,17 @@
   "haskell.formattingProvider": "fourmolu",
   "[haskell]": {
     "editor.defaultFormatter": "haskell.haskell",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.quickSuggestions": {
+      "other": "off",
+      "comments": "off",
+      "strings": "off"
+    },
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.inlineSuggest.enabled": false,
+    "editor.hover.enabled": true,
+    "editor.codeLens": true
   },
+  // Mantém os plugins de tipagem e diagnóstico do HLS ativos
+  "haskell.plugin.ghcide-type-lenses.globalOn": true
 }
