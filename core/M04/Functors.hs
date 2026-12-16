@@ -8,7 +8,7 @@ module M04.Functors (
   runReader,
 ) where
 
-import Testing.Check (Arbitrary (..), andThen, mapGen, oneOf)
+import Testing.Check (Arbitrary (..), andThen, oneOf)
 
 data Result e a = Error e | Value a
   deriving (Show, Eq)
@@ -59,7 +59,7 @@ instance Foldable (Pair a) where
   foldMap op (Pair _ b) = op b
 
 instance (Arbitrary a, Arbitrary b) => Arbitrary (Pair a b) where
-  arbitrary = mapGen (uncurry Pair) arbitrary
+  arbitrary = Pair <$> arbitrary <*> arbitrary
 
 instance Functor (Reader r) where
   fmap f (Reader g) = Reader (f . g)

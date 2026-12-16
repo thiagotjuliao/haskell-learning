@@ -6,7 +6,7 @@ module M03.DerivingSpec (tests) where
 
 import M03.Deriving
 import M03.Monoids
-import Testing.Check (Arbitrary (..), Gen, forAll, mapGen, pair)
+import Testing.Check (Arbitrary (..), Gen, forAll, pair)
 import Testing.Runner
 
 tests :: [TestGroup]
@@ -67,7 +67,7 @@ instance Show Shown where
   show (Shown (Endo f)) = "Endo with values " ++ show (map f points) ++ " on " ++ show points
 
 instance Arbitrary Shown where
-  arbitrary = mapGen Shown arbitrary
+  arbitrary = Shown <$> arbitrary
 
 points :: [Int]
 points = [-2 .. 2]

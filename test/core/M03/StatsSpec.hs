@@ -5,7 +5,7 @@ module M03.StatsSpec (tests) where
 
 import M03.Monoids (Max (..), Min (..), Sum (Sum))
 import M03.Stats
-import Testing.Check (Arbitrary (..), Gen, andThen, forAll, mapGen, pair, range)
+import Testing.Check (Arbitrary (..), Gen, andThen, forAll, pair, range)
 import Testing.Runner
 
 tests :: [TestGroup]
@@ -17,7 +17,7 @@ tests = [laws, agreement, halves, examples]
 -- the laws would hold anyway (a minimum taken with 'min' on 'Maybe', where
 -- 'Nothing' wins, passed them that way).
 statsOf :: (Arbitrary a, Num a, Ord a) => Gen (Stats a)
-statsOf = mapGen build arbitrary
+statsOf = build <$> arbitrary
   where
     build xs = case xs of
       [] -> mempty
@@ -72,7 +72,7 @@ halves =
     "Stats: two parts combined equal the whole"
     [ forAll
         "split anywhere"
-        (arbitrary `andThen` \xs -> mapGen (\k -> (xs, k)) (range 0 (length xs)))
+        (arbitrary `andThen` \xs -> (\k -> (xs, k)) <$> range 0 (length xs))
         ( \(xs, k) ->
             let (l, r) = splitAt k (xs :: [Int])
              in stats l <> stats r == stats xs

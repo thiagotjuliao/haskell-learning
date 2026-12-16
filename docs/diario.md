@@ -4,6 +4,22 @@ O que cada exercício ensinou, nas minhas palavras, e onde travei. As notas em
 [`notes/`](notes/) explicam a teoria; este diário guarda o que ficou depois de
 fazer, para reler uma semana depois. Mais recente primeiro.
 
+## Módulo 5, exercício 1 — os applicatives do `base` à mão (2026-12-16)
+
+Código em [`core/M05/Applicatives.hs`](../core/M05/Applicatives.hs),
+[`core/M04/Functors.hs`](../core/M04/Functors.hs) e
+[`core/Testing/Check.hs`](../core/Testing/Check.hs), testes em
+[`test/core/M05/ApplicativesSpec.hs`](../test/core/M05/ApplicativesSpec.hs).
+
+| peça | ideia |
+| --- | --- |
+| `Result` | a primeira `Error` ganha e o resto nem é olhado |
+| `Pair a` com `Monoid a` | um valor com um log: `pure` precisa de um log vazio e `<*>` junta os dois |
+| `Reader r` | os dois lados leem o mesmo `r`; o tipo só deixa escrever uma versão total |
+| `Zip` | o `pure` é infinito, porque o `zip` para na lista mais curta |
+| `Applicative Gen` | o `<*>` passa a seed de um gerador para o outro; `mapGen` já era o `fmap` e `constant` já era o `pure` |
+| `<*>` × `andThen` | se o gerador só junta resultados, `<*>`; se um sorteio decide o próximo (o tamanho da lista, o `halt` da árvore), `andThen` |
+
 ## Módulo 4, exercício 4 — sistema de arquivos em memória (2026-12-08)
 
 Código em [`core/M04/FileSystem.hs`](../core/M04/FileSystem.hs), testes em

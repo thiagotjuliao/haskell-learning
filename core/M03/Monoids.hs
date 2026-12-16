@@ -14,7 +14,6 @@ module M03.Monoids (
 
 import Testing.Check (
   Arbitrary (..),
-  mapGen,
  )
 
 -- Sum
@@ -27,7 +26,7 @@ instance (Num a) => Monoid (Sum a) where
   mempty = Sum 0
 
 instance (Arbitrary a) => Arbitrary (Sum a) where
-  arbitrary = mapGen Sum arbitrary
+  arbitrary = Sum <$> arbitrary
 
 -- Product
 newtype Product a = Product a deriving (Eq, Show)
@@ -39,7 +38,7 @@ instance (Num a) => Monoid (Product a) where
   mempty = Product 1
 
 instance (Arbitrary a) => Arbitrary (Product a) where
-  arbitrary = mapGen Product arbitrary
+  arbitrary = Product <$> arbitrary
 
 -- Min
 newtype Min a = Min a deriving (Eq, Show)
@@ -51,7 +50,7 @@ instance (Ord a, Bounded a) => Monoid (Min a) where
   mempty = Min maxBound
 
 instance (Arbitrary a) => Arbitrary (Min a) where
-  arbitrary = mapGen Min arbitrary
+  arbitrary = Min <$> arbitrary
 
 -- Max
 newtype Max a = Max a deriving (Eq, Show)
@@ -63,7 +62,7 @@ instance (Ord a, Bounded a) => Monoid (Max a) where
   mempty = Max minBound
 
 instance (Arbitrary a) => Arbitrary (Max a) where
-  arbitrary = mapGen Max arbitrary
+  arbitrary = Max <$> arbitrary
 
 -- First
 newtype First a = First (Maybe a) deriving (Eq, Show)
@@ -76,7 +75,7 @@ instance Monoid (First a) where
   mempty = First Nothing
 
 instance (Arbitrary a) => Arbitrary (First a) where
-  arbitrary = mapGen First arbitrary
+  arbitrary = First <$> arbitrary
 
 -- Last
 newtype Last a = Last (Maybe a) deriving (Eq, Show)
@@ -89,7 +88,7 @@ instance Monoid (Last a) where
   mempty = Last Nothing
 
 instance (Arbitrary a) => Arbitrary (Last a) where
-  arbitrary = mapGen Last arbitrary
+  arbitrary = Last <$> arbitrary
 
 -- Any
 newtype Any = Any {getAny :: Bool} deriving (Eq, Show)
@@ -101,7 +100,7 @@ instance Monoid Any where
   mempty = Any False
 
 instance Arbitrary Any where
-  arbitrary = mapGen Any arbitrary
+  arbitrary = Any <$> arbitrary
 
 -- All
 newtype All = All Bool deriving (Eq, Show)
@@ -113,7 +112,7 @@ instance Monoid All where
   mempty = All True
 
 instance Arbitrary All where
-  arbitrary = mapGen All arbitrary
+  arbitrary = All <$> arbitrary
 
 -- Dual
 newtype Dual a = Dual a deriving (Eq, Show)
@@ -125,7 +124,7 @@ instance (Monoid a) => Monoid (Dual a) where
   mempty = Dual mempty
 
 instance (Arbitrary a) => Arbitrary (Dual a) where
-  arbitrary = mapGen Dual arbitrary
+  arbitrary = Dual <$> arbitrary
 
 -- Endo
 newtype Endo a = Endo (a -> a)
@@ -137,4 +136,4 @@ instance Monoid (Endo a) where
   mempty = Endo id
 
 instance (Num a, Arbitrary a) => Arbitrary (Endo a) where
-  arbitrary = mapGen (\a -> Endo (\x -> a * x + a)) arbitrary
+  arbitrary = (\a -> Endo (\x -> a * x + a)) <$> arbitrary

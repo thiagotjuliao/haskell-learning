@@ -10,7 +10,6 @@ import Testing.Check (
   andThen,
   constant,
   listUpTo,
-  mapGen,
   range,
  )
 
@@ -29,7 +28,7 @@ instance Foldable Tree where
   foldMap f (Node l a r) = (foldMap f l) <> f a <> (foldMap f r)
 
 halt :: Gen Bool
-halt = mapGen (== 3) (range 0 3)
+halt = (== 3) <$> (range 0 3)
 
 tree :: (Arbitrary a) => (Int) -> Gen (Tree a)
 tree 0 = constant Leaf
@@ -38,11 +37,7 @@ tree n =
     `andThen` \stop ->
       if stop
         then tree 0
-        else
-          arbitrary `andThen` \a ->
-            (tree (n - 1)) `andThen` \t1 ->
-              (tree (n - 1)) `andThen` \t2 ->
-                constant $ Node t1 a t2
+        else Node <$> tree (n - 1) <*> arbitrary <*> tree (n - 1)
 
 instance (Arbitrary a) => Arbitrary (Tree a) where
   arbitrary = tree 5
@@ -55,12 +50,8 @@ instance Foldable Rose where
     f a <> mconcat (foldMap f <$> children)
 
 rose :: (Arbitrary a) => Int -> Gen (Rose a)
-rose 0 = arbitrary `andThen` \a -> constant $ Rose a []
-rose n =
-  arbitrary `andThen` \a ->
-    listUpTo 5 (rose (n - 1))
-      `andThen` \children ->
-        constant $ Rose a children
+rose 0 = (\a -> Rose a []) <$> arbitrary
+rose n = Rose <$> arbitrary <*> listUpTo 5 (rose (n - 1))
 
 instance (Arbitrary a) => Arbitrary (Rose a) where
   arbitrary = rose 3
