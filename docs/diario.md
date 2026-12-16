@@ -4,6 +4,26 @@ O que cada exercício ensinou, nas minhas palavras, e onde travei. As notas em
 [`notes/`](notes/) explicam a teoria; este diário guarda o que ficou depois de
 fazer, para reler uma semana depois. Mais recente primeiro.
 
+## Módulo 5, exercício 2 — leis do Applicative (2026-12-16)
+
+Código em [`test/core/M05/LawsSpec.hs`](../test/core/M05/LawsSpec.hs),
+geradores em
+[`test/core/Testing/Generators.hs`](../test/core/Testing/Generators.hs).
+
+| peça | ideia |
+| --- | --- |
+| `Gen (f (Function Small Small))` | a composição precisa de estruturas de funções: gera-se a tabela, que tem `Show`, e `apply <$> ff` a transforma em função dentro da propriedade |
+| `newtype Small` | o intervalo do gerador vem junto com o tipo; um `Int` de -5 a 5 pede um tipo próprio, como `Sum` e `Product` |
+| `Comp f a` como parâmetro | a lei é a mesma para todos, o que muda é como comparar: `==`, um prefixo finito (`Zip`) ou aplicar a um `r` (`Reader`) |
+| `f` só nas restrições | é um tipo ambíguo; resolve-se com `@f` e `AllowAmbiguousTypes`, ou pondo o `f` num argumento, que é o que a comparação faz |
+| `Pair [Small] Small` | o log precisa de `Monoid`; só o elemento vira `Small` |
+| `Pair` com `x2 <> x1` | continua passando em todas as leis: inverter um monoide dá outro monoide (`Dual`). Quem pega a troca é a comparação com a tupla, no exercício 1 |
+| `Truncated` | `Zip` com `pure a = [a]` compila, mas quebra identidade, composição e `fmap`: por isso o `pure` do `Zip` é infinito |
+
+**Onde travei:** em dizer ao compilador qual é o `f` da homomorfia, em gerar
+estruturas de funções que o `forAll` conseguisse mostrar, e no `Reader`, que não
+tem `Show`: o que se gera é a tabela, não o `Reader`.
+
 ## Módulo 5, exercício 1 — os applicatives do `base` à mão (2026-12-16)
 
 Código em [`core/M05/Applicatives.hs`](../core/M05/Applicatives.hs),
