@@ -95,6 +95,7 @@ test-suite core-tests
         M05.TraversalsSpec
         M05.ValidationSpec
         Testing.CheckSpec
+        Testing.Generators
         Testing.FunctionSpec
         Testing.RandomSpec
     build-depends:
