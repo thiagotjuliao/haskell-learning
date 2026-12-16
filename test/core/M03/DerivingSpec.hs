@@ -92,7 +92,7 @@ endo =
         (\x -> apply mempty x == applyD mempty (x :: Int))
     , assertEqual
         "Endo composes right to left in both"
-        (11, 11)
+        (11 :: Int, 11 :: Int)
         (apply (Endo (+ 1) <> Endo (* 2)) 5, applyD (EndoD (+ 1) <> EndoD (* 2)) (5 :: Int))
     ]
   where
