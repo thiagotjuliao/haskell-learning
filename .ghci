@@ -1,0 +1,3 @@
+-- The language stanza of haskell-learning.cabal, for ghcid, which runs ghci
+-- directly and does not read the cabal file. ghci alone defaults to GHC2021.
+:set -XHaskell2010 -XScopedTypeVariables -XTypeApplications
