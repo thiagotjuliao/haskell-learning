@@ -5,7 +5,7 @@
 module M03.MonoidsSpec (tests) where
 
 import M03.Monoids
-import Testing.Check (Arbitrary (..), Gen, forAll, mapGen, pair)
+import Testing.Check (Arbitrary (..), Gen, forAll, pair)
 import Testing.Runner
 
 tests :: [TestGroup]
@@ -74,7 +74,7 @@ instance Show Shown where
   show (Shown e) = "Endo with values " ++ show (map (apply e) points) ++ " on " ++ show points
 
 instance Arbitrary Shown where
-  arbitrary = mapGen Shown arbitrary
+  arbitrary = Shown <$> arbitrary
 
 points :: [Int]
 points = [-2 .. 2]

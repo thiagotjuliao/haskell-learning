@@ -8,6 +8,7 @@ import M04.Functors
 import M04.Tree
 import Testing.Check
 import Testing.Function
+import Testing.Generators
 import Testing.Runner
 
 tests :: [TestGroup]
@@ -20,23 +21,6 @@ newtype Flipped a = Flipped (Rose a)
 instance Functor Flipped where
   fmap f (Flipped (Rose a children)) =
     Flipped (Rose (f a) (map (fmap f) (reverse children)))
-
--- Helpers
-wrap :: Int -> Int -> Int -> Int
-wrap lo hi n = n `mod` (hi - lo + 1) + lo
-
--- Generators
-results :: Gen (Result Int Int)
-results = arbitrary
-
-pairs :: Gen (Pair Int Int)
-pairs = arbitrary
-
-maybes :: Gen (Maybe Int)
-maybes = arbitrary
-
-lists :: Gen [Int]
-lists = arbitrary
 
 -- Functor Laws
 identity :: (Functor f, Eq (f a)) => f a -> Bool
@@ -66,14 +50,10 @@ forAllComp :: (Show (f Int), Functor f, Eq (f Int)) => String -> Gen (f Int) -> 
 forAllComp name ga =
   forAll
     name
-    gfga
-    (\(f, g, a) -> composition (apply f) (apply g) a)
+    (tuple3Gen funcs funcs ga')
+    $ \(f, g, a) -> composition (apply f) (apply g) a
   where
-    fs :: Gen (Function Int Int)
-    fs = functions (range (-5) 5) (range (-5) 5)
-
-    ga' = mapGen (fmap (wrap (-5) 5)) ga
-    gfga = mapGen (\((f, g), a) -> (f, g, a)) (pair (pair fs fs) ga')
+    ga' = wrapGenF (-5) 5 ga
 
 -- Test Groups
 functorLawsOf :: (Show (f Int), Functor f, Eq (f Int)) => String -> Gen (f Int) -> TestGroup
@@ -106,16 +86,15 @@ readerLaws :: TestGroup
 readerLaws =
   group
     "Reader: Functor Laws"
-    [ forAll "identity" (pair fs ga) (uncurry readerIdentity)
+    [ forAll "identity" (pair funcs ga) (uncurry readerIdentity)
     , forAll
         "composition"
         (pair fs' ga)
         (uncurry $ uncurry $ uncurry readerComposition)
     ]
   where
-    ga = mapGen (wrap (-5) 5) arbitrary
-    fs = functions (range (-5) 5) (range (-5) 5)
-    fs' = (pair (pair fs fs) fs)
+    ga = wrapGen (-5) 5 arbitrary
+    fs' = (pair (pair funcs funcs) funcs)
 
 -- | The checker's counterexamples (2026-12-01), both found on Seed 0, the
 -- first value tried:

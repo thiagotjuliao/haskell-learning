@@ -6,7 +6,7 @@ module M03.DerivingSpec (tests) where
 
 import M03.Deriving
 import M03.Monoids
-import Testing.Check (Arbitrary (..), Gen, forAll, mapGen, pair)
+import Testing.Check (Arbitrary (..), Gen, forAll, pair)
 import Testing.Runner
 
 tests :: [TestGroup]
@@ -67,7 +67,7 @@ instance Show Shown where
   show (Shown (Endo f)) = "Endo with values " ++ show (map f points) ++ " on " ++ show points
 
 instance Arbitrary Shown where
-  arbitrary = mapGen Shown arbitrary
+  arbitrary = Shown <$> arbitrary
 
 points :: [Int]
 points = [-2 .. 2]
@@ -92,7 +92,7 @@ endo =
         (\x -> apply mempty x == applyD mempty (x :: Int))
     , assertEqual
         "Endo composes right to left in both"
-        (11, 11)
+        (11 :: Int, 11 :: Int)
         (apply (Endo (+ 1) <> Endo (* 2)) 5, applyD (EndoD (+ 1) <> EndoD (* 2)) (5 :: Int))
     ]
   where

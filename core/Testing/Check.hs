@@ -19,14 +19,29 @@ import Testing.Runner (TestResult, failure, hasFailed, success)
 
 newtype Gen a = Gen (Seed -> (a, Seed))
 
+instance Functor Gen where
+  fmap f (Gen g) = Gen $ (\(a, s') -> (f a, s')) <$> g
+
+instance Applicative Gen where
+  pure = Gen . (,)
+
+  (<*>) gf ga = Gen h
+    where
+      h s = (f a, s'')
+        where
+          (f, s') = run gf s
+          (a, s'') = run ga s'
+
 run :: Gen a -> Seed -> (a, Seed)
 run (Gen f) s = f s
 
+-- Equivalent to pure
 constant :: a -> Gen a
-constant a = Gen (\s -> (a, s))
+constant = pure
 
+-- Equivalent to fmap
 mapGen :: (a -> b) -> Gen a -> Gen b
-mapGen f ga = ga `andThen` \a -> constant (f a)
+mapGen = fmap
 
 andThen :: Gen a -> (a -> Gen b) -> Gen b
 andThen ga f = Gen f'
@@ -53,15 +68,15 @@ listUpTo len ga = (range 0 len) `andThen` \n -> f n
   where
     f n =
       foldr
-        (\g gs -> g `andThen` \a -> gs `andThen` \as -> constant (a : as))
+        (\g gs -> (:) <$> g <*> gs)
         (constant [])
         (replicate n ga)
 
 listOf :: Gen a -> Gen [a]
-listOf ga = listUpTo 20 ga
+listOf = listUpTo 20
 
 pair :: Gen a -> Gen b -> Gen (a, b)
-pair ga gb = ga `andThen` \a -> (gb `andThen` \b -> constant (a, b))
+pair ga gb = (,) <$> ga <*> gb
 
 -- Arbitraries
 class Arbitrary a where

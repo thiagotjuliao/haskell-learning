@@ -19,7 +19,7 @@ module M04.FileSystem (
 
 import M03.Monoids (Any (..), Max (..), Sum (..))
 import M04.Tree (Rose (..))
-import Testing.Check (Arbitrary (..), Gen, andThen, constant, listUpTo, mapGen, oneOf, range)
+import Testing.Check (Arbitrary (..), Gen, andThen, constant, listUpTo, oneOf, range)
 
 -- Definitions
 type FileSystem = Rose Entry
@@ -36,7 +36,7 @@ data Entry
 
 instance Arbitrary Entry where
   arbitrary =
-    mapGen (== 0) (range 0 36)
+    ((== 0) <$> (range 0 36))
       `andThen` \isEmpty ->
         if isEmpty
           then constant $ file' 0
@@ -58,7 +58,7 @@ validFileSystem n =
       f@(File _ _) -> constant $ Rose f []
 
 instance Arbitrary ValidFileSystem where
-  arbitrary = mapGen ValidFileSystem (validFileSystem 5)
+  arbitrary = ValidFileSystem <$> validFileSystem 5
 
 -- Constructors
 emptyDir :: FileSystem

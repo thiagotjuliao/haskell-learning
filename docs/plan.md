@@ -62,7 +62,7 @@ haskell-learning/
 | `core` and `production` libraries | `production` depends on `core` and reuses the hand-rolled parser, monads and QuickCheck |
 | Test framework inside `core` | Module 6 refactors `Gen` to use the hand-rolled `State` |
 | One namespace per module (`M01.*`, `M02.*`…) | Files are created when you reach the module, not all at once |
-| `default-language: Haskell2010` | Every extension becomes a deliberate `LANGUAGE` pragma, without what `GHC2021` turns on by default |
+| `default-language: Haskell2010` | Every extension becomes a deliberate `LANGUAGE` pragma, without what `GHC2021` turns on by default. The exceptions, on by default since module 5, are `ScopedTypeVariables` and `TypeApplications`: syntax that changes nothing in code that does not use it |
 | `-Wall -Wcompat` and friends, no `-Werror` | Warnings stay visible without blocking experimentation |
 | `import Prelude hiding (…)` in module 1 | Reimplement `map`, `foldr` etc. without name clashes |
 
