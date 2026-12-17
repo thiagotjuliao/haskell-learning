@@ -4,6 +4,21 @@ O que cada exercício ensinou, nas minhas palavras, e onde travei. As notas em
 [`notes/`](notes/) explicam a teoria; este diário guarda o que ficou depois de
 fazer, para reler uma semana depois. Mais recente primeiro.
 
+## Módulo 5, exercício 3 — `Validation` (2026-12-17)
+
+Código em [`core/M05/Validation.hs`](../core/M05/Validation.hs), testes em
+[`test/core/M05/ValidationSpec.hs`](../test/core/M05/ValidationSpec.hs) e as leis
+em [`test/core/M05/LawsSpec.hs`](../test/core/M05/LawsSpec.hs).
+
+| peça | ideia |
+| --- | --- |
+| `Failure e1 <*> Failure e2` | o único caso diferente do `Either`: junta os dois erros em vez de parar no primeiro |
+| `Success f <*> v = f <$> v` | o `fmap` já repassa a `Failure`, então um caso cobre os dois |
+| `Semigroup e`, não `Monoid` | o `pure` é um `Success` e nunca precisa de um erro vazio; no `Pair` precisa, por isso lá é `Monoid` |
+| as leis não bastam | juntar invertido ou guardar só o primeiro erro também passa nas leis; quem garante a acumulação são os testes próprios |
+| `atMostOneFailure` | gerar só os pares que interessam, em vez de pular os outros e contar como testado o que não foi |
+| por que não é `Monad` | em `Failure e >>= k` o `k` nunca roda, então o `ap` para em `e1` e não vê o `e2`; o preço de acumular erros é perder o `>>=` |
+
 ## Módulo 5, exercício 2 — leis do Applicative (2026-12-16)
 
 Código em [`test/core/M05/LawsSpec.hs`](../test/core/M05/LawsSpec.hs),

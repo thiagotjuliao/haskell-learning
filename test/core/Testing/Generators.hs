@@ -4,6 +4,7 @@ module Testing.Generators (
   maybes,
   lists,
   funcs,
+  validations,
   wrapGen,
   wrapGenF,
   tuple3Gen,
@@ -15,6 +16,7 @@ module Testing.Generators (
 ) where
 
 import M04.Functors (Pair, Reader (..), Result)
+import M05.Validation (Validation)
 import Testing.Check (Arbitrary (..), Gen, pair, range)
 import Testing.Function (Function, apply, functions)
 
@@ -49,6 +51,9 @@ maybes = arbitrary
 
 lists :: Gen [Int]
 lists = arbitrary
+
+validations :: Gen (Validation [Int] Int)
+validations = arbitrary
 
 funcs :: Gen (Function Int Int)
 funcs = functions (range (-5) 5) (range (-5) 5)

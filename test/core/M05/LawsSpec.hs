@@ -19,6 +19,7 @@ tests =
   , zipLaws
   , readerLaws
   , truncatedLaws
+  , validationLaws
   ]
 
 fs :: Gen (Function Small Small)
@@ -143,6 +144,9 @@ readerLaws =
     , forAll "interchange" (tuple3Gen smalls ffs smalls) $ \(r, ff, a) -> interchangeLaw (readerEq r) (apply <$> toReader ff) a
     , forAll "fmap" (tuple3Gen smalls fs fs) $ \(r, f, g) -> fmapLaw (readerEq r) (apply f) (toReader g)
     ]
+
+validationLaws :: TestGroup
+validationLaws = applicativeLawsOf "Validation: Applicative Laws" (==) ((fmap fromInt) <$> validations)
 
 -- | 'Zip' with the tempting finite 'pure': it type checks, but zipping stops at
 -- the shorter list, so every 'pure' cuts the result down to one element.
